@@ -13,8 +13,4 @@
         Title="StoreListPage"
         ContentTemplate="{DataTemplate local:StoreListPage}"
         Route="StoreListPage" />
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
 </Shell>
