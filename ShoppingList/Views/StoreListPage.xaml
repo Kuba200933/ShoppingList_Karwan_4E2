@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:ShoppingList"
+             x:Class="ShoppingList.StoreListPage">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Label Text="Lista do sklepu"
+                   VerticalOptions="Center" 
+                   HorizontalOptions="Center"
+                   FontSize="40"
+                   Margin="0,10,0,20" />
+
+            <Picker x:Name="StorePicker"
+                    Title="Wybierz sklep"
+                    WidthRequest="200"
+                    HorizontalOptions="Center"
+                    Margin="0,10"
+                    SelectedIndexChanged="OnStoreChanged" />
+
+            <Picker x:Name="ProductSortPicker"
+                    Title="Sortowanie według"
+                    WidthRequest="200"
+                    HorizontalOptions="Center"
+                    SelectedIndexChanged="OnProductSortChanged">
+                <Picker.Items>
+                    <x:String>kategori</x:String>
+                    <x:String>nazwy</x:String>
+                    <x:String>ilości</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <VerticalStackLayout Margin="10,0,10,0"
+                                 BindableLayout.ItemsSource="{Binding StoreProducts}">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <views:ProductView/>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
